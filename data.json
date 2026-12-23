@@ -1,1 +1,106 @@
-{"checkedAt":null,"games":{},"next":[]}
+{
+ "checkedAt": "2026-12-23T12:30:26.790Z",
+ "games": {
+  "222621": {
+   "cat": "keep",
+   "kind": "DLC",
+   "name": "The Holiday Express",
+   "desc": "PLEASE NOTE: Train Simulator is not required to play this game.All Ab…",
+   "price": "NT$208",
+   "end": null,
+   "note": "要先擁有主程式 Train Simulator Classic（付費）",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/header.jpg?t=1796406978"
+  },
+  "780270": {
+   "cat": "soon",
+   "kind": "遊戲",
+   "name": "Brimstone Brawlers",
+   "desc": "哥德風多人競技場對戰，1.0 版起改為買斷。",
+   "price": "",
+   "end": "2026-12-19T02:00:00Z",
+   "pastNote": "12/19 推出 1.0 版，已開始收費",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/780270/header.jpg?t=1797990804"
+  },
+  "844890": {
+   "cat": "keep",
+   "kind": "DLC",
+   "name": "《戰艦世界》— 入門包：Ishizuchi",
+   "desc": "首次踏入《戰艦世界》的險惡海域嗎？從加值主力艦、能加速進度的經濟加成，以及有機會開出更多珍貴資源的貨櫃來強勢開局。",
+   "price": "NT$800",
+   "end": "2026-12-25T18:00:00.000Z",
+   "note": "要先擁有主程式 World of Warships（免費）",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/844890/c6b82804ac904eced60c18bbc650774f0839b6a8/header.jpg?t=1794565828"
+  },
+  "2585860": {
+   "cat": "soon",
+   "kind": "遊戲",
+   "name": "Ruins To Fortress",
+   "desc": "2D 像素多人生存建造。",
+   "price": "NT$148",
+   "end": "2026-12-15T16:00:00Z",
+   "pastNote": "12/15 推出正式版，已開始收費",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2585860/46ec59b65e1c26842518c7200e7f53a3f75c7b35/header.jpg?t=1797764622"
+  },
+  "2987320": {
+   "cat": "soon",
+   "kind": "遊戲",
+   "name": "Animal Adventure: Rumble",
+   "desc": "動物角色的障礙賽派對遊戲，可以和朋友一起玩。",
+   "price": "",
+   "end": null,
+   "note": "下次大型更新後收費，日期還沒公布",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2987320/header.jpg?t=1794407687"
+  },
+  "3064800": {
+   "cat": "soon",
+   "kind": "遊戲",
+   "name": "Kizunare Fable",
+   "desc": "像素風角色扮演，約 3 小時以上，只有英文。",
+   "price": "",
+   "end": null,
+   "note": "開發者預告隨時會開始收費",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3064800/header.jpg?t=1797986691"
+  },
+  "4680240": {
+   "cat": "keep",
+   "kind": "DLC",
+   "name": "Train Sim World® 7: Metrolink Holiday Train Pack",
+   "desc": "Light up LA and delight passengers during the holidays with additiona…",
+   "price": "NT$136",
+   "end": null,
+   "note": "要先擁有主程式 Train Sim World® 7 （付費）",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4680240/e932b5f635618128a67cc28aeb85d054eadf0ed4/header.jpg?t=1797532564"
+  },
+  "4901850": {
+   "cat": "soon",
+   "kind": "遊戲",
+   "name": "睡過頭的末日（I Missed the Apocalypse）",
+   "desc": "末日生存加塔防，要蓋基地、做自動化抵擋外星人。",
+   "price": "€4.99",
+   "end": "2027-01-11T16:00:00Z",
+   "dateOnly": true,
+   "note": "只公布日期，沒有公布幾點，建議提早領",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4901850/ec19c90ea04af18bc4ed132bd6d170bb61fa70db/header.jpg?t=1797547777"
+  },
+  "5557680": {
+   "cat": "keep",
+   "kind": "DLC",
+   "name": "Avatar Legends: The Fighting Game - Tagah Character Pack",
+   "desc": "A disciple of Avatar Sonam, Tagah evokes a bygone era with his airben…",
+   "price": "NT$122",
+   "end": "2026-12-28T17:00:00.000Z",
+   "note": "要先擁有主程式 Avatar Legends: The Fighting Game（付費）",
+   "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5557680/347e3ee36dd381a82a52a7e00eadc27d3462d88e/header.jpg?t=1797908661"
+  }
+ },
+ "next": [
+  {
+   "title": "Steam 冬季特賣結束",
+   "when": "2027 年 1 月初"
+  },
+  {
+   "title": "Party Club: Hangry Animals 可能免費（未確認）",
+   "when": "2027 年 1 月"
+  }
+ ]
+}
