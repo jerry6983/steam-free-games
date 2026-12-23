@@ -1,14 +1,14 @@
 {
- "checkedAt": "2026-12-23T12:30:26.790Z",
+ "checkedAt": "2026-12-23T12:31:53.292Z",
  "games": {
   "222621": {
    "cat": "keep",
    "kind": "DLC",
    "name": "The Holiday Express",
-   "desc": "PLEASE NOTE: Train Simulator is not required to play this game.All Ab…",
+   "desc": "冬季聖誕主題的火車模擬，可以開蒸汽火車穿越雪景。",
    "price": "NT$208",
-   "end": null,
-   "note": "要先擁有主程式 Train Simulator Classic（付費）",
+   "end": "2027-01-04T18:00:00.000Z",
+   "note": "雖然掛在 Train Simulator Classic 底下，但不用買主程式也能玩",
    "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/header.jpg?t=1796406978"
   },
   "780270": {
@@ -67,7 +67,7 @@
    "name": "Train Sim World® 7: Metrolink Holiday Train Pack",
    "desc": "Light up LA and delight passengers during the holidays with additiona…",
    "price": "NT$136",
-   "end": null,
+   "end": "2027-01-04T18:00:00.000Z",
    "note": "要先擁有主程式 Train Sim World® 7 （付費）",
    "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4680240/e932b5f635618128a67cc28aeb85d054eadf0ed4/header.jpg?t=1797532564"
   },
