@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steam 免費領取站</title>
+<meta name="claude:search" content="Steam 限時免費遊戲追蹤站，每 6 小時自動更新：列出目前可永久領取的遊戲與 DLC、即將轉付費的免費遊戲、限時免費試玩，附遊戲封面、倒數計時與商店連結，可標記已領取。深藍色的遊戲商店風格，非官方。也叫 Steam 限免、喜加一、free to keep tracker。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#c7d5e0;--hi:#fff;--dim:#93a9bb;--blue:#66c0f4;--panel:#16202d;--row:#15202d;--lime:#beee11;--olive:#4c6b22}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:#1b2838 linear-gradient(#22374c,#1b2838 620px) no-repeat;color:var(--ink);font:15px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.w{max-width:1000px;margin:auto;padding-inline:16px}
+h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0}
+h2{font-size:19px;font-weight:500;color:var(--hi);line-height:1.3}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}[hidden]{display:none!important}
+.cv{position:relative;display:block;aspect-ratio:460/215;background:linear-gradient(135deg,#2a475e,#16202d);overflow:hidden}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cv i{position:absolute;inset:0;display:grid;place-items:center;padding:8px;font-style:normal;font-weight:700;color:var(--hi);text-align:center;font-size:14px;line-height:1.3}
+.got{position:absolute;left:0;top:0;background:#4f94bc;color:#0c1a26;font-size:13px;font-weight:700;padding:2px 10px;z-index:1}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border-radius:2px;font-weight:500;white-space:nowrap}
+.go{background:linear-gradient(90deg,#4d7a17,#3f6a12);color:#fff}.go:hover{background:#5c8f1e}
+.mk{background:#2b475e;color:var(--blue)}.mk:hover{background:#38607f;color:#fff}
+.pb{display:inline-flex;align-items:stretch;background:#0f1822;line-height:1}
+.pb b{background:var(--olive);color:var(--lime);font-size:23px;font-weight:700;padding:9px 8px;display:grid;place-items:center}
+.pb span{padding:6px 10px;display:grid;align-content:center;justify-items:end;gap:4px;color:var(--lime);font-size:15px}.pb s{font-size:13px;color:#8ba0b1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:#171a21}header .w{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;padding-block:14px}
+h1{font-size:21px;font-weight:700;color:var(--hi)}header span{font-size:13px;color:var(--dim)}#chk{margin-left:auto}
+nav{position:sticky;top:0;z-index:5;background:#25415a;box-shadow:0 3px 8px #0006}
+nav .w{display:flex;overflow-x:auto;scrollbar-width:none;padding-inline:6px}nav a{flex:none;min-height:46px;display:flex;align-items:center;gap:7px;padding:0 12px;font-weight:500;color:#e1edf5}nav a:hover{background:#38607f}
+nav em{font-style:normal;font-size:13px;color:var(--blue)}
+</style>
+<header><div class="w"><h1>Steam 免費領取站</h1><span>非官方</span><span id="chk" role="status">讀取中…</span></div></header>
+<nav aria-label="分類"><div class="w"><a href="#s-keep">永久領取 <em id="n-keep"></em></a><a href="#s-soon">快要收費 <em id="n-soon"></em></a><a href="#s-trial">限時試玩 <em id="n-trial"></em></a><a href="#s-past">已錯過</a></div></nav>
+
+<style>
+#hot{position:relative;overflow:hidden;background:#0e1620}
+#hot .bk{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(26px) saturate(1.2) brightness(.42)}
+#hot .w{position:relative;padding-block:26px 30px}#hot h2{margin-bottom:12px}
+.hb{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:#0b131cdd;box-shadow:0 6px 24px #000a}
+.hb .cv{aspect-ratio:auto;min-height:230px}.hi{padding:12px 18px;display:flex;flex-direction:column;justify-content:center;gap:5px}.cl{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}
+.hi h3{font-size:22px;line-height:1.3;color:var(--hi);font-weight:500}.ck{font-size:34px;line-height:1.15;color:var(--hi);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.ck small{font-size:15px;font-weight:500;margin:0 8px 0 3px}
+.sm{font-size:14px;color:var(--dim)}.ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+@media(max-width:720px){#hot .w{padding:18px 0 0}#hot h2{padding-inline:16px}.hb{grid-template-columns:minmax(0,1fr)}.hb .cv{min-height:0;aspect-ratio:460/215}.hi .pb{flex:1 0 100%}.hi .pb span{flex:1}.hi .go,.hi .mk{flex:1 0 40%}.hi .go{flex-basis:45%}.hi{padding:16px}.hi h3{font-size:20px}}
+</style>
+<div id="hot" hidden><div class="bk"></div><div class="w"><h2 id="hk"></h2><div class="hb"></div></div></div>
+
+<style>
+.msg{font-size:16px;padding-top:22px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px}.bar button{min-height:44px;padding:0 15px;background:#1f3347;color:var(--blue);border-radius:2px}.bar button[aria-pressed=true]{background:var(--blue);color:#0f1c28;font-weight:700}
+section{padding-top:34px}section>.sm{margin:2px 0 12px}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.big>:only-child{grid-column:1/-1}@media(min-width:621px){.big>.cd:only-child{flex-direction:row}.big>.cd:only-child .cv{flex:0 0 50%}}
+.cd{background:var(--panel);display:flex;flex-direction:column;box-shadow:0 2px 8px #0005}.cb{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+h3{font-size:17px;font-weight:500;color:var(--hi);line-height:1.4}.tm{color:var(--blue);font-weight:500;font-variant-numeric:tabular-nums}.nt{color:#e6c882;font-size:14px}
+.cb .ac{margin-top:auto;padding-top:8px}.cb .pb{margin-right:auto}
+@media(max-width:620px){.big{grid-template-columns:minmax(0,1fr)}.cb .btn{flex:1}.cb .pb{margin:0;flex:1 0 100%}.cb .pb span{flex:1}}
+</style>
+<main class="w">
+<p class="msg" id="lead"></p>
+<div class="bar" id="bar" hidden><button data-f="all" aria-pressed="true">全部</button><button data-f="遊戲" aria-pressed="false">遊戲</button><button data-f="DLC" aria-pressed="false">DLC</button><button id="hide" aria-pressed="false">隱藏已領取</button></div>
+<section id="s-keep" hidden><h2>限時領取，永久保留</h2><p class="sm">原本要付費，期限內加入帳戶就是你的</p><div class="big" data-l></div></section>
+
+<style>
+.li{display:grid;gap:4px}.rw{background:var(--row);display:grid;grid-template-columns:231px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding-right:14px}
+.rw:hover{background:#22384e}.rw .tx{padding-block:12px}.rw .ac{margin:0;flex-direction:column;align-items:stretch}
+@media(max-width:720px){.rw{grid-template-columns:138px minmax(0,1fr);padding:0;gap:0}.rw .cv{aspect-ratio:460/215;min-height:0;align-self:start}.rw .btn{flex:1}.rw .tx{display:contents}.rw .hd{padding:8px 12px}.rw h3{font-size:16px;line-height:1.3}.rw .mo{grid-column:1/-1;padding:10px 12px 0}.rw .ac{grid-column:1/-1;flex-direction:row;padding:10px 12px 14px}.li{gap:10px}}
+.none{background:var(--row);padding:16px;margin:0}
+.ps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}.ps li{background:#17222f;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;padding:10px 14px}.ps .cv{width:92px;flex:none;filter:grayscale(.8) brightness(.75)}.ps li:has(.cv){padding:0 14px 0 0;flex-wrap:nowrap}.ps b{font-weight:500;color:var(--ink);flex:1}.ps .sm{text-align:right}@media(max-width:560px){.ps li:has(.cv){display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 12px}.ps .cv{grid-row:1/3}.ps li:has(.cv) .sm{text-align:left;font-size:13px;align-self:start}.ps li:has(.cv) b{align-self:end;line-height:1.35}.ps li:has(.cv){padding-block:0}}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:10px}@media(max-width:720px){.how{grid-template-columns:minmax(0,1fr);gap:14px}}
+footer{margin-top:44px;background:#171a21;color:var(--dim);padding:22px 0;font-size:13px}
+</style>
+<section id="s-soon" hidden><h2>快要開始收費</h2><p class="sm">現在免費，先放進收藏庫，之後仍可繼續玩</p><div class="li" data-l></div></section>
+<section id="s-trial" hidden><h2>限時試玩</h2><p class="sm">時間到就要購買才能繼續，不會留在收藏庫</p><div class="li" data-l></div></section>
+<section id="s-next" hidden><h2>接下來留意</h2><ul class="ps" id="next"></ul></section>
+<section id="s-past" hidden><h2>最近錯過的</h2><ul class="ps" id="past"></ul></section>
+<section><h2>怎麼領</h2><div class="how">
+<div><h3>永久領取</h3>登入 Steam 後按「新增至帳戶」，不用馬上下載，手機瀏覽器也可以操作。</div>
+<div><h3>快要收費的遊戲</h3>在電腦版 Steam 按「進行遊戲」，安裝並啟動一次，確認它出現在收藏庫。</div>
+<div><h3>DLC</h3>DLC 是擴充內容，要有主程式才能玩。主程式要不要錢，卡片上會註明。</div></div></section>
+</main>
+<footer><div class="w">時間皆為台灣時間，價格為 Steam 台灣區，實際狀態以 Steam 商店頁為準。資料每 6 小時自動從 Steam 商店更新。「已領取」只記在這台裝置，不會連到你的 Steam 帳號。本站為非官方網站，與 Valve 無關，遊戲封面版權屬於各發行商。</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const o={timeZone:'Asia/Taipei',month:'numeric',day:'numeric',weekday:'short'},day=new Intl.DateTimeFormat('zh-TW',o),fmt=new Intl.DateTimeFormat('zh-TW',{...o,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const when=t=>isNaN(new Date(t))?'時間不明':fmt.format(new Date(t));
+const ms=g=>{const t=Date.parse(g.end);return isNaN(t)?Infinity:t};
+const wh=g=>g.dateOnly?day.format(new Date(ms(g))):when(ms(g));
+const p2=n=>String(n).padStart(2,'0');
+const left=m=>{const s=Math.max(0,m)/1000|0;return{d:s/86400|0,h:(s%86400)/3600|0,n:(s%3600)/60|0,s:s%60}};
+const short=m=>{const x=left(m);return x.d?`剩 ${x.d} 天 ${x.h} 小時`:x.h?`剩 ${x.h} 小時 ${x.n} 分`:`剩 ${x.n} 分鐘`};
+let mine={};try{mine=JSON.parse(localStorage.getItem('sf-claimed'))||{}}catch{}
+let games=null,meta=null,f='all',hide=false,hot=null,sig='';
+const CTA={keep:'免費領取',soon:'加入收藏庫',trial:'去試玩'};
+const live=g=>ms(g)>Date.now(),nm=g=>esc(g.nameZh||g.name);
+const url=g=>'https://store.steampowered.com/app/'+encodeURIComponent(g.id)+'/';
+const src=g=>/^https:\/\/[\w.-]*steamstatic\.com\//.test(g.img||'')?g.img:'';
+const cover=(g,link=1)=>`<${link?`a href="${url(g)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"`:'span'} class="cv"><i>${nm(g)}</i>${src(g)?`<img src="${esc(src(g))}" alt="" loading="lazy">`:''}${mine[g.id]&&g.cat!=='trial'&&link?'<span class="got">已領取</span>':''}</${link?'a':'span'}>`;
+const price=g=>g.cat==='keep'?`<span class="pb"><b>-100%</b><span>${g.price?`<s>${esc(g.price)}</s>`:''}免費</span></span>`:'';
+const time=g=>{const e=ms(g);return e===Infinity?'<p class="tm">收費日期未定</p>':`<p><span class="tm" data-end="${e}">${short(e-Date.now())}</span> <span class="sm" style="display:inline-block">${wh(g)} ${g.cat==='soon'?'起收費':'截止'}</span></p>`};
+const acts=g=>`<div class="ac">${price(g)}<a class="btn go" href="${url(g)}" target="_blank" rel="noopener">${CTA[g.cat]}</a>${g.cat==='trial'?'':`<button class="btn mk" data-id="${esc(g.id)}" aria-pressed="${!!mine[g.id]}">${mine[g.id]?'取消標記':'標記已領取'}</button>`}</div>`;
+const info=g=>`<p class="sm">${esc(g.desc)}</p>${g.price&&g.cat!=='keep'?`<p class="sm">${g.cat==='soon'?'之後售價':'原價'} ${esc(g.price)}</p>`:''}${g.note?`<p class="nt">${esc(g.note)}</p>`:''}`;
+const kind=g=>g.kind==='DLC'?' <span class="sm">DLC</span>':'';
+const big=g=>`<article class="cd">${cover(g)}<div class="cb"><h3>${nm(g)}${kind(g)}</h3>${time(g)}${info(g)}${acts(g)}</div></article>`;
+const row=g=>`<article class="rw">${cover(g)}<div class="tx"><div class="hd"><h3>${nm(g)}${kind(g)}</h3>${time(g)}</div><div class="mo">${info(g)}</div></div>${acts(g)}</article>`;
+const draw=()=>{if(!games)return;
+ const on=games.filter(live).sort((a,b)=>ms(a)-ms(b));sig=on.map(g=>g.id).join();$('#bar').hidden=false;
+ const c={};hot=on.find(g=>g.cat!=='trial'&&!mine[g.id]&&ms(g)<Infinity)||null;
+ for(const cat of ['keep','soon','trial']){
+  const all=on.filter(g=>g.cat===cat),l=all.filter(g=>(f==='all'||g.kind===f)&&!(hide&&cat!=='trial'&&mine[g.id])&&!(f==='all'&&g===hot));c[cat]=all;
+  $('#n-'+cat).textContent=all.length;$('#s-'+cat).hidden=false;
+  $(`#s-${cat} [data-l]`).innerHTML=l.length?l.map(cat==='keep'?big:row).join(''):`<p class="none">${all.includes(hot)&&f==='all'?'這一類目前只有最上面那一項。':all.length?'這個篩選條件下沒有項目。':'目前沒有。'}</p>`}
+ const kg=c.keep.filter(g=>g.kind==='遊戲').length;
+ $('#lead').textContent=kg?`現在有 ${kg} 款付費遊戲可以免費永久領取。`:'目前沒有付費遊戲整款免費送'+(c.keep.length?`，可以領的是 ${c.keep.length} 個 DLC`:'')+(c.soon.length?`，另外有 ${c.soon.length} 款遊戲快要開始收費。`:'。');
+ $('#hot').hidden=!hot;
+ if(hot){$('#hk').textContent=hot.cat==='keep'?'最快截止':'最快開始收費';$('#hot .bk').style.backgroundImage=src(hot)?`url("${encodeURI(src(hot))}")`:'';
+  $('#hot .hb').innerHTML=`${cover(hot)}<div class="hi"><h3>${nm(hot)}${kind(hot)}</h3><div class="cl"><div class="ck" id="bc"></div><p class="sm">${wh(hot)} ${hot.cat==='soon'?'起收費':'截止'}</p></div>${info(hot)}${acts(hot)}</div>`}
+ const past=games.filter(g=>g.cat!=='trial'&&!live(g)&&Date.now()-ms(g)<30*864e5).sort((a,b)=>ms(b)-ms(a));
+ $('#s-past').hidden=!past.length;$('#past').innerHTML=past.map(g=>`<li>${cover(g,0)}<b>${nm(g)}</b><span class="sm">${esc(g.pastNote||wh(g)+' 結束')}</span></li>`).join('');
+ tick()};
+const tick=()=>{const now=Date.now(),b=$('#bc');
+ if(hot&&b){const x=left(ms(hot)-now);b.innerHTML=(x.d?`${x.d}<small>天</small>`:'')+`${p2(x.h)}:${p2(x.n)}:${p2(x.s)}`}
+ for(const e of document.querySelectorAll('[data-end]')){const t=short(e.dataset.end-now);if(e.textContent!==t)e.textContent=t}
+ if(games&&games.filter(live).sort((a,b)=>ms(a)-ms(b)).map(g=>g.id).join()!==sig)draw()};
+const drawMeta=()=>{if(!meta)return;const old=Date.now()-Date.parse(meta.checkedAt)>36*36e5;
+ $('#chk').textContent=meta.checkedAt?'自動更新於 '+when(meta.checkedAt)+(old?'（已超過一天沒更新）':''):'等待第一次更新';
+ const nx=(Array.isArray(meta.next)?meta.next:[]).filter(x=>!x.at||Date.parse(x.at)>Date.now());
+ $('#s-next').hidden=!nx.length;$('#next').innerHTML=nx.map(x=>`<li><b>${esc(x.title)}</b><span class="sm">${esc(x.at?when(x.at):x.when||'')}</span></li>`).join('')};
+document.addEventListener('error',e=>{if(e.target.matches?.('.cv img'))e.target.remove()},true);
+$('#bar').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='hide'){hide=!hide;b.setAttribute('aria-pressed',hide)}else{f=b.dataset.f;for(const x of document.querySelectorAll('[data-f]'))x.setAttribute('aria-pressed',x===b)}draw()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const id=b.dataset.id,top=!!b.closest('#hot');
+ if(mine[id])delete mine[id];else mine[id]=1;try{localStorage.setItem('sf-claimed',JSON.stringify(mine))}catch{}
+ const y=b.getBoundingClientRect().top;draw();const n=document.querySelector(`main [data-id="${CSS.escape(id)}"]`);
+ if(n&&!top){scrollBy(0,n.getBoundingClientRect().top-y);n.focus({preventScroll:true})}});
+const fail=()=>{if(games)return;$('#chk').textContent='暫時讀不到資料';$('#lead').textContent='清單沒有載入成功，請稍後重新整理。'};
+setInterval(tick,1000);
+const load=()=>fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ games=Object.entries(d.games||{}).map(([id,v])=>({...v,id})).filter(g=>Object.hasOwn(CTA,g.cat));meta={checkedAt:d.checkedAt,next:d.next};draw();drawMeta()}).catch(fail);
+load();setInterval(load,30*60e3);
+}
+</script></body></html>
