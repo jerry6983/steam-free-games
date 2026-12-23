@@ -14,8 +14,8 @@ function zoned(y,mo,d,h,mi,tz){let t=Date.UTC(y,mo,d,h,mi);for(let i=0;i<2;i++){
 async function endTime(id){
   const h=await get(`https://store.steampowered.com/app/${id}/?cc=tw&l=english`);
   let m=h.match(/InitDailyDealTimer\(\s*\$DiscountCountdown\s*,\s*(\d{9,})/);if(m)return +m[1]*1000;
-  m=h.match(/before\s+(\d{1,2})\s+([A-Z][a-z]{2})\w*\s*@\s*(\d{1,2}):(\d{2})\s*([ap]m)/i);
-  if(m){const mo='JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[2])/3;let hr=+m[3]%12+(m[5].toLowerCase()=='pm'?12:0);let y=new Date().getUTCFullYear();let t=zoned(y,mo,+m[1],hr,+m[4],'America/Los_Angeles');if(t<now-864e5)t=zoned(y+1,mo,+m[1],hr,+m[4],'America/Los_Angeles');return t}
+  m=h.match(/before\s+(\d{1,2})\s+([A-Z][a-z]{2})\w*,?\s*(\d{4})?\s*@\s*(\d{1,2}):(\d{2})\s*([ap]m)/i);
+  if(m){const mo='JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[2])/3;let hr=+m[4]%12+(m[6].toLowerCase()=='pm'?12:0);let y=m[3]?+m[3]:new Date().getUTCFullYear();let t=zoned(y,mo,+m[1],hr,+m[5],'America/Los_Angeles');if(!m[3]&&t<now-864e5)t=zoned(y+1,mo,+m[1],hr,+m[5],'America/Los_Angeles');return t}
   return null}
 async function details(id){const j=await get(`https://store.steampowered.com/api/appdetails?appids=${id}&cc=tw&l=tchinese`,1);return j?.[id]?.success?j[id].data:null}
 
@@ -45,7 +45,8 @@ for(const [id,g] of Object.entries(man.games||{})){
   if(g.cat==='soon'&&(!g.end||Date.parse(g.end)>now)){const d=await details(id);await sleep(1200);
     if(d){e.img=d.header_image||g.img||'';if(d.price_overview&&!d.is_free){e.end=iso(Math.min(now,Date.parse(g.end)||now));e.pastNote=e.pastNote||'已開始收費'}}}
   else if(!e.img){const d=await details(id);await sleep(1200);e.img=d?.header_image||''}
-  games[id]={...e,...(games[id]&&g.cat!=='soon'?games[id]:{})};
+  games[id]=g.cat==='keep'?{...(games[id]||e),...e,img:games[id]?.img||e.img}:e;
+  if(g.cat==='keep'&&!found.some(f=>f.id===id))delete games[id];
 }
 // 3. 先前有、現在消失的永久領取 → 移到已錯過；保留 30 天
 for(const [id,g] of Object.entries(old.games||{})){
